@@ -248,6 +248,19 @@ require_once __DIR__ . '/../includes/header_admin.php';
     </div>
 
     <div class="flex items-center gap-2">
+        <?php if (!empty($linkWaInvoice) && in_array($statusTrans, ['menunggu_diambil', 'disewa'], true)): ?>
+            <a href="<?= e($linkWaInvoice) ?>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors"
+               title="Kirim Invoice & Rincian Pemesanan via WhatsApp">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/>
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 1.93.547 3.731 1.494 5.263L2 22l4.871-1.45a9.98 9.98 0 005.129 1.467c5.523 0 10-4.484 10-10.017C22 6.484 17.523 2 12 2zm0 18.2c-1.637 0-3.155-.494-4.422-1.341l-.317-.213-2.89.859.773-2.825-.231-.334A8.17 8.17 0 013.8 12.017C3.8 7.486 7.478 3.8 12 3.8c4.521 0 8.2 3.686 8.2 8.217 0 4.53-3.679 8.183-8.2 8.183z" clip-rule="evenodd"/>
+                </svg>
+                <span>Kirim Invoice WA</span>
+            </a>
+        <?php endif; ?>
         <?php if (boleh_kirim_reminder_wa($transaksi)): ?>
             <?php
             // Siapkan ringkasan daftar barang untuk reminder
@@ -956,18 +969,11 @@ require_once __DIR__ . '/../includes/header_admin.php';
                 Nanti Saja
             </button>
         </div>
+        <p class="text-[11px] text-gray-400 mt-3">
+            Jika memilih Nanti Saja, invoice tetap bisa dikirim kapan saja melalui tombol <strong class="text-gray-600">Kirim Invoice WA</strong> di bagian atas halaman ini.
+        </p>
     </div>
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Otomatis buka WhatsApp di tab baru
-        const waBtn = document.getElementById('btnBukaWaAuto');
-        if (waBtn && waBtn.href) {
-            window.open(waBtn.href, '_blank');
-        }
-    });
-</script>
 <?php endif; ?>
 
 <!-- Modal Pop-up Pratinjau Bukti Pembayaran (Dalam Tab yang Sama) -->
